@@ -32,7 +32,6 @@ export default function Feed() {
     <div className={styles.page}>
       <header className={styles.header}>
         <h1 className={styles.logo}>iksta</h1>
-        <Link to="/admin" className={styles.adminLink}>admin</Link>
       </header>
 
       <div className={styles.content}>
