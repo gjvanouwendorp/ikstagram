@@ -31,7 +31,9 @@ export default function Feed() {
   return (
     <div className={styles.page}>
       <header className={styles.header}>
-        <h1 className={styles.logo}>iksta</h1>
+        <h1 className={styles.logo}>@interactioncoder</h1>
+        <h3 className={styles.subtitle}>- Life after Insta -</h3>
+        <h2 className={styles.title}>Interaction design // Creative coding // Lecturer-researcher at Fontys ICT <br/> Opel Kadett B Restomod (work-in-progress) // DIY Projects</h2>
       </header>
 
       <div className={styles.content}>
