@@ -1,0 +1,74 @@
+.carousel {
+  position: relative;
+  background: #000;
+}
+
+.mediaWrap {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.image {
+  width: 100%;
+  max-height: 600px;
+  object-fit: contain;
+  display: block;
+}
+
+.video {
+  width: 100%;
+  max-height: 600px;
+  display: block;
+}
+
+.arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255, 255, 255, 0.85);
+  border: none;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  font-size: 22px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text);
+  cursor: pointer;
+  transition: background 0.15s;
+  z-index: 1;
+}
+
+.arrow:hover {
+  background: rgba(255, 255, 255, 1);
+}
+
+.arrowLeft  { left: 10px; }
+.arrowRight { right: 10px; }
+
+.dots {
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+  padding: 8px 0;
+  background: #000;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.4);
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  transition: background 0.15s;
+}
+
+.dotActive {
+  background: #fff;
+}

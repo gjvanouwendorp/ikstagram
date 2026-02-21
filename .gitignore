@@ -1,0 +1,23 @@
+# Omgevingsvariabelen
+.env
+
+# Node modules
+node_modules/
+
+# Media-uploads (lokale bestanden, niet in Git)
+server/uploads/
+
+# Instagram-exportdata (tijdelijk, nooit committen)
+imports/
+
+# Vite / React build output
+client/dist/
+client/.vite/
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS-bestanden
+.DS_Store
+Thumbs.db
