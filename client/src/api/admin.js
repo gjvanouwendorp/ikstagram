@@ -6,7 +6,7 @@ function authHeader() {
 }
 
 export async function fetchAllPosts() {
-  const res = await fetch('/api/posts', { headers: authHeader() });
+  const res = await fetch(`${BASE}/posts`, { headers: authHeader() });
   if (!res.ok) throw new Error('Posts ophalen mislukt');
   return res.json();
 }

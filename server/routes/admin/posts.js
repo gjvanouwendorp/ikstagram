@@ -5,6 +5,29 @@ import requireAuth from '../../middleware/requireAuth.js';
 const router = Router();
 router.use(requireAuth);
 
+// GET /api/admin/posts
+router.get('/', async (req, res) => {
+  try {
+    const [rows] = await pool.query(`
+      SELECT
+        p.id,
+        p.caption,
+        p.is_published,
+        p.category_id,
+        p.created_at,
+        (SELECT filename         FROM media WHERE post_id = p.id ORDER BY sort_order LIMIT 1) AS cover_filename,
+        (SELECT type             FROM media WHERE post_id = p.id ORDER BY sort_order LIMIT 1) AS cover_type,
+        (SELECT poster_filename  FROM media WHERE post_id = p.id ORDER BY sort_order LIMIT 1) AS cover_poster
+      FROM posts p
+      ORDER BY p.created_at DESC
+    `);
+    res.json(rows);
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: 'Serverfout' });
+  }
+});
+
 // POST /api/admin/posts
 router.post('/', async (req, res) => {
   const { caption, category_id, is_published = 1 } = req.body;

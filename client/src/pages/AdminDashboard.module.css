@@ -57,10 +57,13 @@
 }
 
 .postItem {
-  padding: 12px 16px;
+  padding: 10px 12px;
   border-bottom: 1px solid var(--color-border);
   cursor: pointer;
   transition: background 0.1s;
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
 .postItem:hover {
@@ -71,11 +74,26 @@
   background: #e8f4fd;
 }
 
+.postThumb {
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  object-fit: cover;
+  border-radius: 4px;
+  border: 1px solid var(--color-border);
+}
+
+.postMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
 .postCaption {
   display: block;
   font-size: 13px;
   line-height: 1.4;
-  margin-bottom: 4px;
   word-break: break-word;
 }
 

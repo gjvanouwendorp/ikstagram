@@ -132,10 +132,19 @@ export default function AdminDashboard() {
               className={`${styles.postItem} ${selectedPost?.id === p.id ? styles.postItemActive : ''}`}
               onClick={() => editPost(p)}
             >
-              <span className={styles.postCaption}>{p.caption.slice(0, 60)}</span>
-              <span className={`${styles.postBadge} ${p.is_published ? styles.published : styles.draft}`}>
-                {p.is_published ? 'gepubliceerd' : 'concept'}
-              </span>
+              {p.cover_filename && (
+                <img
+                  src={`/uploads/${p.cover_type === 'video' && p.cover_poster ? p.cover_poster : p.cover_filename}`}
+                  alt=""
+                  className={styles.postThumb}
+                />
+              )}
+              <div className={styles.postMeta}>
+                <span className={styles.postCaption}>{p.caption.slice(0, 60)}</span>
+                <span className={`${styles.postBadge} ${p.is_published ? styles.published : styles.draft}`}>
+                  {p.is_published ? 'gepubliceerd' : 'concept'}
+                </span>
+              </div>
             </li>
           ))}
         </ul>
