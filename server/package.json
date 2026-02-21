@@ -3,9 +3,9 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "dev": "nodemon index.js",
-    "start": "node index.js",
-    "migrate": "node db/migrate.js"
+    "dev": "nodemon --exec \"node --env-file=../.env\" index.js",
+    "start": "node --env-file=../.env index.js",
+    "migrate": "node --env-file=../.env db/migrate.js"
   },
   "dependencies": {
     "cors": "^2.8.5",

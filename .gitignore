@@ -5,7 +5,7 @@
 node_modules/
 
 # Media-uploads (lokale bestanden, niet in Git)
-server/uploads/
+uploads/
 
 # Instagram-exportdata (tijdelijk, nooit committen)
 imports/

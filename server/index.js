@@ -17,8 +17,10 @@ const app = express();
 const PORT = process.env.PORT || 3001;
 
 // Zorg dat de uploads-map bestaat
+// Relatieve UPLOAD_DIR wordt opgelost t.o.v. de projectroot (parent van server/)
+const PROJECT_ROOT = path.resolve(__dirname, '..');
 const uploadDir = process.env.UPLOAD_DIR
-  ? path.resolve(process.env.UPLOAD_DIR)
+  ? path.resolve(PROJECT_ROOT, process.env.UPLOAD_DIR)
   : path.join(__dirname, 'uploads');
 await mkdir(uploadDir, { recursive: true });
 
