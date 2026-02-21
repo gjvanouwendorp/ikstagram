@@ -50,6 +50,17 @@
   cursor: pointer;
 }
 
+.categoryFilter {
+  margin: 0 12px 8px;
+  padding: 6px 8px;
+  font-size: 13px;
+  font-family: inherit;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  background: var(--color-bg);
+  width: calc(100% - 24px);
+}
+
 .postList {
   list-style: none;
   overflow-y: auto;

@@ -20,6 +20,7 @@ export default function AdminDashboard() {
   const [files, setFiles] = useState([]);
   const [saving, setSaving] = useState(false);
   const [status, setStatus] = useState(null);
+  const [filterCategory, setFilterCategory] = useState('');
 
   useEffect(() => {
     load();
@@ -125,8 +126,18 @@ export default function AdminDashboard() {
           <button onClick={logout} className={styles.logoutBtn}>Uitloggen</button>
         </div>
         <button onClick={newPost} className={styles.newBtn}>+ Nieuwe post</button>
+        <select
+          value={filterCategory}
+          onChange={e => setFilterCategory(e.target.value)}
+          className={styles.categoryFilter}
+        >
+          <option value="">Alles</option>
+          {categories.map(c => (
+            <option key={c.id} value={c.id}>{c.name}</option>
+          ))}
+        </select>
         <ul className={styles.postList}>
-          {posts.map(p => (
+          {posts.filter(p => !filterCategory || String(p.category_id) === filterCategory).map(p => (
             <li
               key={p.id}
               className={`${styles.postItem} ${selectedPost?.id === p.id ? styles.postItemActive : ''}`}
