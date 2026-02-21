@@ -22,8 +22,6 @@ export default function PostDetail() {
 
   return (
     <div className={styles.page}>
-      <Link to="/" className={styles.back}>← Terug</Link>
-
       <article className={styles.post}>
         {post.media.length > 0 && <Carousel media={post.media} />}
 

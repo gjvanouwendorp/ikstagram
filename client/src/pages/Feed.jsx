@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { fetchPosts } from '../api/posts.js';
 import { fetchCategories } from '../api/categories.js';
 import PostCard from '../components/PostCard.jsx';
+import PostModal from '../components/PostModal.jsx';
 import CategoryFilter from '../components/CategoryFilter.jsx';
 import styles from './Feed.module.css';
 
@@ -12,6 +13,7 @@ export default function Feed() {
   const [activeCategory, setActiveCategory] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [selectedPostId, setSelectedPostId] = useState(null);
 
   useEffect(() => {
     fetchCategories().then(setCategories).catch(console.error);
@@ -46,9 +48,14 @@ export default function Feed() {
         {!loading && !error && (
           <div className={styles.grid}>
             {posts.map(post => (
-              <Link key={post.id} to={`/posts/${post.id}`} className={styles.gridItem}>
+              <button
+                key={post.id}
+                type="button"
+                className={styles.gridItem}
+                onClick={() => setSelectedPostId(post.id)}
+              >
                 <PostCard post={post} />
-              </Link>
+              </button>
             ))}
             {posts.length === 0 && (
               <p className={styles.empty}>Geen posts gevonden.</p>
@@ -56,6 +63,14 @@ export default function Feed() {
           </div>
         )}
       </div>
+
+      {selectedPostId !== null && (
+        <PostModal
+          postId={selectedPostId}
+          onClose={() => setSelectedPostId(null)}
+          onCategoryChange={setActiveCategory}
+        />
+      )}
     </div>
   );
 }
